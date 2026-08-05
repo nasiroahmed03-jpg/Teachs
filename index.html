@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Banka ⚡ modern</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+    body { background: #e8ecf2; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 12px; }
+    .phone { max-width: 400px; width: 100%; background: #ffffff; border-radius: 42px; box-shadow: 0 25px 50px -8px rgba(0, 20, 40, 0.25); padding: 24px 20px 30px; }
+    .app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .app-header h1 { font-size: 22px; font-weight: 700; background: linear-gradient(145deg, #0b2b5c, #1b3f7a); -webkit-background-clip: text; background-clip: text; color: transparent; display: flex; align-items: center; gap: 6px; }
+    .app-header h1 i { font-size: 24px; color: #1e4a8b; background: rgba(30, 74, 139, 0.08); padding: 8px; border-radius: 16px; }
+    .profile-badge { background: #f0f4fe; padding: 6px 14px 6px 6px; border-radius: 40px; font-size: 14px; font-weight: 600; color: #1a3d77; display: flex; align-items: center; gap: 8px; }
+    .profile-badge img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid white; }
+    .auth-bar { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+    .auth-btn { background: #eef3fc; border: none; padding: 8px 18px; border-radius: 40px; font-weight: 600; font-size: 14px; color: #1f4a88; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: 0.15s; }
+    .auth-btn:active { transform: scale(0.94); background: #dce5f5; }
+    .balance-card { background: linear-gradient(135deg, #102a4e, #1b3f7a); padding: 24px 20px 20px; border-radius: 32px; color: white; margin-bottom: 28px; box-shadow: 0 12px 24px -8px rgba(18, 52, 106, 0.3); }
+    .balance-label { font-size: 15px; font-weight: 500; opacity: 0.8; display: flex; align-items: center; gap: 6px; }
+    .balance-amount { font-size: 42px; font-weight: 700; margin: 8px 0 4px; letter-spacing: -1px; }
+    .balance-currency { font-size: 20px; font-weight: 500; margin-left: 4px; opacity: 0.7; }
+    .balance-sub { display: flex; justify-content: space-between; margin-top: 12px; font-size: 14px; opacity: 0.8; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; }
+    .account-name { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); padding: 6px 12px; border-radius: 40px; font-size: 14px; font-weight: 500; }
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0 28px; }
+    .action-btn { background: #f6f9ff; border: none; padding: 16px 8px; border-radius: 28px; font-weight: 600; font-size: 16px; color: #102a4e; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: 0.15s; cursor: pointer; border: 1px solid rgba(0,0,0,0.02); }
+    .action-btn i { font-size: 26px; color: #1f4a88; background: white; padding: 10px; border-radius: 30px; box-shadow: 0 4px 8px rgba(0, 20, 40, 0.04); }
+    .action-btn:active { transform: scale(0.95); background: #eaf0fc; }
+    .action-btn.disabled { opacity: 0.5; pointer-events: none; }
+    .transfer-section { background: #f8fafd; border-radius: 28px; padding: 18px 16px 20px; margin: 16px 0 12px; border: 1px solid rgba(0,0,0,0.02); }
+    .section-title { font-weight: 600; font-size: 18px; color: #0b2b5c; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .input-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .input-group label { font-size: 14px; font-weight: 500; color: #1f3a5f; display: flex; align-items: center; gap: 6px; }
+    .input-group input { background: white; border: 1px solid #d9e2ef; border-radius: 20px; padding: 14px 18px; font-size: 16px; transition: 0.2s; outline: none; width: 100%; }
+    .input-group input:focus { border-color: #1f4a88; box-shadow: 0 0 0 3px rgba(30, 74, 139, 0.15); }
+    .input-group input[type="password"] { letter-spacing: 4px; font-size: 18px; }
+    .transfer-actions { display: flex; gap: 10px; margin-top: 6px; }
+    .btn-primary { background: #1a3d77; border: none; padding: 14px 22px; border-radius: 40px; font-weight: 600; color: white; font-size: 16px; flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.15s; cursor: pointer; box-shadow: 0 6px 12px rgba(26, 61, 119, 0.2); }
+    .btn-primary:active { transform: scale(0.95); background: #0f2a55; }
+    .btn-secondary { background: #e9eff8; border: none; padding: 14px 18px; border-radius: 40px; font-weight: 600; color: #1a3d77; font-size: 16px; flex: 0.5; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.15s; cursor: pointer; }
+    .btn-secondary:active { transform: scale(0.95); background: #d4def0; }
+    .message-box { margin: 12px 0 4px; padding: 10px 14px; border-radius: 30px; font-size: 14px; font-weight: 500; background: #e9f2fa; color: #1a3f6e; text-align: center; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
+    .message-box.success { background: #d9f0e5; color: #0d553a; }
+    .message-box.error { background: #ffe8e8; color: #b13e3e; }
+    .footer-note { text-align: center; font-size: 12px; color: #8a9bb0; margin-top: 22px; }
+    .hidden { display: none !important; }
+    .row-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  </style>
+</head>
+<body>
+<div class="phone">
+  <!-- Header -->
+  <div class="app-header">
+    <h1><i class="fas fa-building-columns"></i> Banka</h1>
+    <div class="profile-badge">
+      <img src="https://ui-avatars.com/api/?name=Naasiroo+Ahmad&background=1a3d77&color=fff&size=40" alt="Naasiroo Ahmad" id="profileImage">
+      <span id="displayName">Naasiroo Ahmad</span>
+    </div>
+  </div>
+
+  <!-- Auth -->
+  <div class="auth-bar">
+    <button class="auth-btn" id="authToggleBtn"><i class="fas fa-right-to-bracket"></i> <span id="authToggleText">Seenuu</span></button>
+  </div>
+
+  <!-- Balance -->
+  <div class="balance-card">
+    <div class="balance-label"><i class="fas fa-wallet"></i> Harkisa keessan</div>
+    <div class="balance-amount">
+      <span id="balanceDisplay">1240.75</span><span class="balance-currency">ETB</span>
+    </div>
+    <div class="balance-sub">
+      <span><i class="fas fa-circle-check"></i> qabame</span>
+      <span class="account-name"><i class="fas fa-user"></i> <span id="accountNameDisplay">1001-2026</span></span>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="action-grid">
+    <button class="action-btn" id="sendActionBtn"><i class="fas fa-paper-plane"></i> Ergi</button>
+    <button class="action-btn" id="receiveActionBtn"><i class="fas fa-arrow-down"></i> Fudhadhu</button>
+  </div>
+
+  <!-- Transfer Form -->
+  <div class="transfer-section">
+    <div class="section-title"><i class="fas fa-arrow-right-arrow-left"></i> <span id="transferTitle">Maallaqa ergi</span></div>
+    
+    <!-- Account Number -->
+    <div class="input-group">
+      <label for="accountInput"><i class="fas fa-hashtag"></i> Lakkoofsa akkaawontii</label>
+      <input type="text" id="accountInput" placeholder="1001-2026" value="1001-2026">
+    </div>
+
+    <!-- Name -->
+    <div class="input-group">
+      <label for="nameInput"><i class="fas fa-user"></i> Maqaa fayyadamaa</label>
+      <input type="text" id="nameInput" placeholder="Maqaa guutuu" value="Naasiroo Ahmad">
+    </div>
+
+    <!-- PIN -->
+    <div class="input-group">
+      <label for="pinInput"><i class="fas fa-lock"></i> PIN (4 digits)</label>
+      <input type="password" id="pinInput" placeholder="****" value="1234" maxlength="4" inputmode="numeric">
+    </div>
+
+    <!-- Amount -->
+    <div class="input-group">
+      <label for="amountInput"><i class="fas fa-coins"></i> Qarshii (ETB)</label>
+      <input type="number" id="amountInput" placeholder="0.00" value="50" min="0.01" step="0.01">
+    </div>
+
+    <div class="transfer-actions">
+      <button class="btn-primary" id="confirmTransferBtn"><i class="fas fa-check"></i> <span id="confirmBtnText">Ergi</span></button>
+      <button class="btn-secondary" id="clearTransferBtn"><i class="fas fa-rotate-left"></i> Haqi</button>
+    </div>
+
+    <div id="messageBox" class="message-box"><i class="fas fa-info-circle"></i> Qophii</div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-lock" style="margin-right: 4px;"></i> amanamaa · PIN: 1234 (fake)
+  </div>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // --- Users Database (simulated) ---
+    const users = {
+      "1001-2026": {
+        name: "Naasiroo Ahmad",
+        pin: "1234",
+        balance: 1240.75,
+        profileImage: "https://ui-avatars.com/api/?name=Naasiroo+Ahmad&background=1a3d77&color=fff&size=40"
+      },
+      "1002-2026": {
+        name: "Amina Hassan",
+        pin: "5678",
+        balance: 2500.00,
+        profileImage: "https://ui-avatars.com/api/?name=Amina+Hassan&background=2d6a4f&color=fff&size=40"
+      },
+      "1003-2026": {
+        name: "Obboleessa Tadesse",
+        pin: "9012",
+        balance: 800.50,
+        profileImage: "https://ui-avatars.com/api/?name=Obboleessa+Tadesse&background=6b4c3b&color=fff&size=40"
+      }
+    };
+
+    // --- Current user (sender) ---
+    let currentUser = {
+      account: "1001-2026",
+      name: "Naasiroo Ahmad",
+      pin: "1234",
+      balance: 1240.75,
+      profileImage: "https://ui-avatars.com/api/?name=Naasiroo+Ahmad&background=1a3d77&color=fff&size=40"
+    };
+
+    let isLoggedIn = true;
+
+    // DOM refs
+    const displayName = document.getElementById('displayName');
+    const accountNameDisplay = document.getElementById('accountNameDisplay');
+    const balanceDisplay = document.getElementById('balanceDisplay');
+    const profileImage = document.getElementById('profileImage');
+    const authToggleBtn = document.getElementById('authToggleBtn');
+    const authToggleText = document.getElementById('authToggleText');
+    const sendActionBtn = document.getElementById('sendActionBtn');
+    const receiveActionBtn = document.getElementById('receiveActionBtn');
+    const transferTitle = document.getElementById('transferTitle');
+    const confirmBtnText = document.getElementById('confirmBtnText');
+    const confirmTransferBtn = document.getElementById('confirmTransferBtn');
+    const clearTransferBtn = document.getElementById('clearTransferBtn');
+    const messageBox = document.getElementById('messageBox');
+
+    // Input fields
+    const accountInput = document.getElementById('accountInput');
+    const nameInput = document.getElementById('nameInput');
+    const pinInput = document.getElementById('pinInput');
+    const amountInput = document.getElementById('amountInput');
+
+    // --- Helper functions ---
+    function updateUI() {
+      if (isLoggedIn) {
+        displayName.textContent = currentUser.name;
+        accountNameDisplay.textContent = currentUser.account;
+        balanceDisplay.textContent = currentUser.balance.toFixed(2);
+        profileImage.src = currentUser.profileImage;
+        profileImage.alt = currentUser.name;
+      } else {
+        displayName.textContent = '---';
+        accountNameDisplay.textContent = 'off';
+        balanceDisplay.textContent = '0.00';
+        profileImage.src = 'https://ui-avatars.com/api/?name=User&background=666&color=fff&size=40';
+        profileImage.alt = 'off';
+      }
+      
+      document.querySelectorAll('.action-btn').forEach(btn => {
+        btn.classList.toggle('disabled', !isLoggedIn);
+      });
+      
+      [accountInput, nameInput, pinInput, amountInput].forEach(inp => inp.disabled = !isLoggedIn);
+      confirmTransferBtn.disabled = !isLoggedIn;
+      confirmTransferBtn.style.opacity = isLoggedIn ? '1' : '0.5';
+    }
+
+    function setMessage(text, type = 'info') {
+      messageBox.innerHTML = `<i class="fas fa-${type === 'success' ? 'circle-check' : type === 'error' ? 'triangle-exclamation' : 'info-circle'}"></i> ${text}`;
+      messageBox.className = 'message-box';
+      if (type === 'success') messageBox.classList.add('success');
+      else if (type === 'error') messageBox.classList.add('error');
+    }
+
+    function resetTransferFields() {
+      accountInput.value = '';
+      nameInput.value = '';
+      pinInput.value = '';
+      amountInput.value = '50';
+    }
+
+    function setDefaultRecipient(account) {
+      const user = users[account];
+      if (user) {
+        accountInput.value = account;
+        nameInput.value = user.name;
+        pinInput.value = '';
+        amountInput.value = '50';
+      }
+    }
+
+    // --- Validate recipient ---
+    function validateRecipient(account, name, pin) {
+      const user = users[account];
+      if (!user) {
+        setMessage(`Akkaawontii "${account}" hin argamne.`, 'error');
+        return null;
+      }
+      if (user.name.toLowerCase() !== name.toLowerCase()) {
+        setMessage(`Maqaa "${name}" akkaawontii "${account}" wajjin wal hin qabne.`, 'error');
+        return null;
+      }
+      if (user.pin !== pin) {
+        setMessage('PIN sirrii miti. Yoo dagadhe, 1234 yaali.', 'error');
+        return null;
+      }
+      return user;
+    }
+
+    // --- Transfer logic ---
+    function handleTransfer(type) {
+      if (!isLoggedIn) {
+        setMessage('Maaloo dura seenuu barbaadda.', 'error');
+        return;
+      }
+
+      const account = accountInput.value.trim();
+      const name = nameInput.value.trim();
+      const pin = pinInput.value.trim();
+      const amountRaw = amountInput.value.trim();
+      const amount = parseFloat(amountRaw);
+
+      // Validate fields
+      if (!account || account === '') {
+        setMessage('Lakkoofsa akkaawontii galchi.', 'error');
+        return;
+      }
+      if (!name || name === '') {
+        setMessage('Maqaa fayyadamaa galchi.', 'error');
+        return;
+      }
+      if (!pin || pin.length !== 4 || isNaN(pin)) {
+        setMessage('PIN 4 digits galchi (fakkeenya: 1234).', 'error');
+        return;
+      }
+      if (isNaN(amount) || amount <= 0) {
+        setMessage('Qarshii sirrii (0<) galchi.', 'error');
+        return;
+      }
+
+      // Validate recipient
+      const recipient = validateRecipient(account, name, pin);
+      if (!recipient) return;
+
+      // Prevent sending to self
+      if (account === currentUser.account) {
+        setMessage('Akkaawontii keessanitti erguu hin dandeessu.', 'error');
+        return;
+      }
+
+      // RECEIVE: Add money from "recipient" (simulated)
+      if (type === 'receive') {
+        // Simulate receiving from someone
+        currentUser.balance += amount;
+        // Also deduct from recipient (simulated)
+        recipient.balance -= amount;
+        setMessage(`+${amount.toFixed(2)} ETB fudhatte! ${recipient.name} irraa`, 'success');
+        updateUI();
+        resetTransferFields();
+        return;
+      }
+
+      // SEND: Check balance and deduct
+      if (type === 'send') {
+        if (amount > currentUser.balance) {
+          setMessage(`Harkisaan keessan ${currentUser.balance.toFixed(2)} ETB qofa.`, 'error');
+          return;
+        }
+        // Deduct from sender
+        currentUser.balance -= amount;
+        // Add to recipient
+        recipient.balance += amount;
+        setMessage(`${amount.toFixed(2)} ETB ${recipient.name} (${account}) ergatte.`, 'success');
+        updateUI();
+        resetTransferFields();
+        return;
+      }
+    }
+
+    // --- Event listeners ---
+    authToggleBtn.addEventListener('click', function() {
+      if (isLoggedIn) {
+        isLoggedIn = false;
+        authToggleText.textContent = 'Seenuu';
+        setMessage('Baafatanii bana. Seenuu dalaguuf', 'info');
+        resetTransferFields();
+        updateUI();
+      } else {
+        isLoggedIn = true;
+        authToggleText.textContent = 'Baafadhu';
+        setMessage('Baga nagaan dhufte!', 'success');
+        updateUI();
+        resetTransferFields();
+        transferTitle.textContent = 'Maallaqa ergi';
+        confirmBtnText.textContent = 'Ergi';
+        // Set current user default
+        accountInput.value = '1001-2026';
+        nameInput.value = 'Naasiroo Ahmad';
+        pinInput.value = '1234';
+      }
+    });
+
+    sendActionBtn.addEventListener('click', function() {
+      if (!isLoggedIn) { setMessage('Seenuu duraa.', 'error'); return; }
+      transferTitle.textContent = 'Maallaqa ergi';
+      confirmBtnText.textContent = 'Ergi';
+      setMessage('Akkaawontii, maqaa, PIN fi qarshii galchi.', 'info');
+      resetTransferFields();
+      setDefaultRecipient('1002-2026'); // default: Amina
+    });
+
+    receiveActionBtn.addEventListener('click', function() {
+      if (!isLoggedIn) { setMessage('Seenuu duraa.', 'error'); return; }
+      transferTitle.textContent = 'Maallaqa fudhadhu';
+      confirmBtnText.textContent = 'Fudhadhu';
+      setMessage('Akkaawontii, maqaa, PIN fi qarshii galchi.', 'info');
+      resetTransferFields();
+      setDefaultRecipient('1003-2026'); // default: Obboleessa
+    });
+
+    confirmTransferBtn.addEventListener('click', function() {
+      if (!isLoggedIn) {
+        setMessage('Seenuu duraa.', 'error');
+        return;
+      }
+      const title = transferTitle.textContent;
+      if (title.includes('ergi')) {
+        handleTransfer('send');
+      } else if (title.includes('fudhadhu')) {
+        handleTransfer('receive');
+      } else {
+        setMessage('Filannoo sirrii miti.', 'error');
+      }
+    });
+
+    clearTransferBtn.addEventListener('click', function() {
+      if (!isLoggedIn) {
+        setMessage('Seenuu duraa.', 'error');
+        return;
+      }
+      resetTransferFields();
+      setMessage('Filannoo haqi', 'info');
+    });
+
+    // --- Initialize ---
+    window.addEventListener('load', function() {
+      transferTitle.textContent = 'Maallaqa ergi';
+      confirmBtnText.textContent = 'Ergi';
+      accountInput.value = '1001-2026';
+      nameInput.value = 'Naasiroo Ahmad';
+      pinInput.value = '1234';
+      amountInput.value = '50';
+      updateUI();
+      setMessage('Qophii qophaaʼe · PIN: 1234', 'info');
+      authToggleText.textContent = isLoggedIn ? 'Baafadhu' : 'Seenuu';
+    });
+
+  })();
+</script>
+</body>
+</html>
